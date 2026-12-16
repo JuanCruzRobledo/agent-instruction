@@ -98,7 +98,7 @@ Tras generar o actualizar, verificá que cada destino contiene las reglas confir
 ### Input — qué leer
 
 1. `knowledge-base/02_descripcion_general.md` → stack tecnológico (copiá la tabla).
-2. `knowledge-base/README.md` → nombre del proyecto, resumen ejecutivo y **lista de archivos**. La tabla «Base de Conocimiento» enlaza los núcleo y también cada archivo temático, con cuándo leerlo. No enlaces `knowledge-base/archivo/`.
+2. `knowledge-base/README.md` → nombre del proyecto, resumen ejecutivo y **lista de archivos**. La tabla «Base de Conocimiento» enlaza solo los archivos que existen (`03`, `04`, `05`, `07` y `08` son condicionales) y cada archivo temático, con cuándo leerlo. No enlaces `knowledge-base/archivo/`.
 3. `CHANGES.md` → camino crítico, fases y primer change pendiente (resumen, NO el detalle completo). Las fichas archivadas no se resumen.
 4. `.atl/skill-registry.md` (si existe) → **fuente de verdad de las skills disponibles** (nombres + triggers + paths). Es lo que genera `skill-registry`; leelo de ahí, no re-escanees. *Fallback* si no existe: consultá el inventario de skills del cliente activo y sus directorios resueltos si hace falta. En ambos casos, agrupá las skills por rol de agente.
 5. `knowledge-base/10_preguntas_abiertas.md` → flag de inconsistencias Alta a resolver antes de codear.
