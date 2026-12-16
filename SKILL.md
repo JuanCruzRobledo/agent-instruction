@@ -43,7 +43,25 @@ Para la fase `agents` orquestada, usá la variante y las rutas de instrucciones 
 - `reuse`: leé y verificá que las instrucciones aplicables cubren el contexto y las reglas del proyecto. Validá cada enlace local con la regla de resolución de abajo. Devolvé las rutas válidas sin escribir ni proponer reglas adicionales. El orquestador registra la reutilización.
 - `update`: proponé un bloque de instrucciones de proyecto y mostrá el diff para aprobación. Si hay rutas faltantes y existentes, mostrá en el mismo diff las creaciones y las actualizaciones. Usá un snapshot de cada destino existente antes de escribir. Si el snapshot falla o un destino cambió desde que se aprobó el diff, detené la actualización.
 
+#### Revisión fuera del bloque (en `update`)
+
+Las instrucciones son el punto de entrada de cada sesión: nada en ellas puede quedar viejo. Después de proponer el bloque, leé el archivo **completo** y contrastá el texto de afuera con la KB vigente, `CHANGES.md` y el repositorio:
+
+- enlaces o rutas a archivos que no existen o que se movieron a `knowledge-base/archivo/`;
+- stack, arquitectura o comandos que contradicen `02_descripcion_general.md` o las decisiones vigentes;
+- fases, fichas o alcance de un ciclo ya archivado presentados como trabajo actual.
+
+Mostrá cada hallazgo con su línea y el reemplazo propuesto, en un diff separado del bloque. Cambiá solo lo que el usuario apruebe. No edites bloques administrados por otros arneses: informá el hallazgo. Si rechaza un cambio, dejalo anotado en el resumen final como pendiente. Las reglas duras ya confirmadas se conservan; preguntá solo por las que el cambio contradice o agrega.
+
 Para archivos preexistentes insertá o reemplazá únicamente un bloque delimitado por `<!-- active-stack:agent-instruction -->` y `<!-- /active-stack:agent-instruction -->` en líneas propias. Conservá el contenido alrededor y dejá intactos los bloques administrados por otros arneses. Marcadores incompletos o repetidos son un conflicto y requieren revisión. En `generate`, incluí los mismos marcadores para que actualizaciones posteriores sean idempotentes.
+
+### Cambios que requieren aprobación
+
+El bloque del proyecto incluye esta regla, sujeta a la confirmación de las reglas duras:
+
+> Antes de cambiar lenguajes, frameworks, base de datos, proveedores pagos o una decisión aprobada en `knowledge-base/09_decisiones_y_supuestos.md`, frená, explicá por qué y esperá la aprobación de quien decide.
+
+Si el usuario la quita o cambia la lista, respetá su elección.
 
 ### Reglas de equipo
 
@@ -80,8 +98,8 @@ Tras generar o actualizar, verificá que cada destino contiene las reglas confir
 ### Input — qué leer
 
 1. `knowledge-base/02_descripcion_general.md` → stack tecnológico (copiá la tabla).
-2. `knowledge-base/README.md` → nombre del proyecto + resumen ejecutivo.
-3. `CHANGES.md` → camino crítico, fases y primer change (resumen, NO el detalle completo).
+2. `knowledge-base/README.md` → nombre del proyecto, resumen ejecutivo y **lista de archivos**. La tabla «Base de Conocimiento» enlaza los núcleo y también cada archivo temático, con cuándo leerlo. No enlaces `knowledge-base/archivo/`.
+3. `CHANGES.md` → camino crítico, fases y primer change pendiente (resumen, NO el detalle completo). Las fichas archivadas no se resumen.
 4. `.atl/skill-registry.md` (si existe) → **fuente de verdad de las skills disponibles** (nombres + triggers + paths). Es lo que genera `skill-registry`; leelo de ahí, no re-escanees. *Fallback* si no existe: consultá el inventario de skills del cliente activo y sus directorios resueltos si hace falta. En ambos casos, agrupá las skills por rol de agente.
 5. `knowledge-base/10_preguntas_abiertas.md` → flag de inconsistencias Alta a resolver antes de codear.
 6. el archivo global de instrucciones del cliente activo (si existe) → las instrucciones que el stack ya instaló (orquestador, governance, engram, TDD, reglas universales). **Leelo para NO repetirlas** — el proyecto las hereda, no las duplica.
