@@ -164,5 +164,9 @@ class EngramCloudNotDuplicatedTests(unittest.TestCase):
             self.assertIn(text, section)
 
 
+    def test_only_existing_kb_files_are_linked(self):
+        self.assertIn("solo los archivos que existen", SKILL)
+
+
 if __name__ == "__main__":
     unittest.main()
