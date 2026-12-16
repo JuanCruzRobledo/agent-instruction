@@ -150,5 +150,13 @@ class EngramCloudNotDuplicatedTests(unittest.TestCase):
         self.assertRegex(engram_cloud_section(), r"(?i)sin esa secci[oó]n.*id[eé]ntic")
 
 
+    def test_thematic_files_are_linked_and_archive_is_not(self):
+        self.assertIn("archivo temático", SKILL)
+        self.assertIn("No enlaces `knowledge-base/archivo/`", SKILL)
+
+    def test_approved_decisions_are_not_changed_without_approval(self):
+        self.assertIn("### Cambios que requieren aprobación", SKILL)
+
+
 if __name__ == "__main__":
     unittest.main()

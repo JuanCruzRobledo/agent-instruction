@@ -45,6 +45,14 @@ Para la fase `agents` orquestada, usá la variante y las rutas de instrucciones 
 
 Para archivos preexistentes insertá o reemplazá únicamente un bloque delimitado por `<!-- active-stack:agent-instruction -->` y `<!-- /active-stack:agent-instruction -->` en líneas propias. Conservá el contenido alrededor y dejá intactos los bloques administrados por otros arneses. Marcadores incompletos o repetidos son un conflicto y requieren revisión. En `generate`, incluí los mismos marcadores para que actualizaciones posteriores sean idempotentes.
 
+### Cambios que requieren aprobación
+
+El bloque del proyecto incluye esta regla, sujeta a la confirmación de las reglas duras:
+
+> Antes de cambiar lenguajes, frameworks, base de datos, proveedores pagos o una decisión aprobada en `knowledge-base/09_decisiones_y_supuestos.md`, frená, explicá por qué y esperá la aprobación de quien decide.
+
+Si el usuario la quita o cambia la lista, respetá su elección.
+
 ### Reglas de equipo
 
 Sección opcional, solo con equipo confirmado: el orquestador (fase `team-mode`) pasa la confirmación del equipo en el plan; sin esa confirmación esta sección no existe. Sin equipo confirmado la salida es idéntica a la de la versión anterior: ni una línea cambia. No inventes nombres ni integrantes: esta sección no lleva nombres, cuentas ni IDs.
@@ -80,8 +88,8 @@ Tras generar o actualizar, verificá que cada destino contiene las reglas confir
 ### Input — qué leer
 
 1. `knowledge-base/02_descripcion_general.md` → stack tecnológico (copiá la tabla).
-2. `knowledge-base/README.md` → nombre del proyecto + resumen ejecutivo.
-3. `CHANGES.md` → camino crítico, fases y primer change (resumen, NO el detalle completo).
+2. `knowledge-base/README.md` → nombre del proyecto, resumen ejecutivo y **lista de archivos**. La tabla «Base de Conocimiento» enlaza los núcleo y también cada archivo temático, con cuándo leerlo. No enlaces `knowledge-base/archivo/`.
+3. `CHANGES.md` → camino crítico, fases y primer change pendiente (resumen, NO el detalle completo). Las fichas archivadas no se resumen.
 4. `.atl/skill-registry.md` (si existe) → **fuente de verdad de las skills disponibles** (nombres + triggers + paths). Es lo que genera `skill-registry`; leelo de ahí, no re-escanees. *Fallback* si no existe: consultá el inventario de skills del cliente activo y sus directorios resueltos si hace falta. En ambos casos, agrupá las skills por rol de agente.
 5. `knowledge-base/10_preguntas_abiertas.md` → flag de inconsistencias Alta a resolver antes de codear.
 6. el archivo global de instrucciones del cliente activo (si existe) → las instrucciones que el stack ya instaló (orquestador, governance, engram, TDD, reglas universales). **Leelo para NO repetirlas** — el proyecto las hereda, no las duplica.
