@@ -158,5 +158,11 @@ class EngramCloudNotDuplicatedTests(unittest.TestCase):
         self.assertIn("### Cambios que requieren aprobación", SKILL)
 
 
+    def test_update_reviews_stale_text_outside_the_managed_block(self):
+        section = SKILL.split("#### Revisión fuera del bloque", 1)[1].split("Para archivos preexistentes", 1)[0]
+        for text in ("completo", "diff separado", "solo lo que el usuario apruebe", "otros arneses"):
+            self.assertIn(text, section)
+
+
 if __name__ == "__main__":
     unittest.main()

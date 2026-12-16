@@ -43,6 +43,16 @@ Para la fase `agents` orquestada, usá la variante y las rutas de instrucciones 
 - `reuse`: leé y verificá que las instrucciones aplicables cubren el contexto y las reglas del proyecto. Validá cada enlace local con la regla de resolución de abajo. Devolvé las rutas válidas sin escribir ni proponer reglas adicionales. El orquestador registra la reutilización.
 - `update`: proponé un bloque de instrucciones de proyecto y mostrá el diff para aprobación. Si hay rutas faltantes y existentes, mostrá en el mismo diff las creaciones y las actualizaciones. Usá un snapshot de cada destino existente antes de escribir. Si el snapshot falla o un destino cambió desde que se aprobó el diff, detené la actualización.
 
+#### Revisión fuera del bloque (en `update`)
+
+Las instrucciones son el punto de entrada de cada sesión: nada en ellas puede quedar viejo. Después de proponer el bloque, leé el archivo **completo** y contrastá el texto de afuera con la KB vigente, `CHANGES.md` y el repositorio:
+
+- enlaces o rutas a archivos que no existen o que se movieron a `knowledge-base/archivo/`;
+- stack, arquitectura o comandos que contradicen `02_descripcion_general.md` o las decisiones vigentes;
+- fases, fichas o alcance de un ciclo ya archivado presentados como trabajo actual.
+
+Mostrá cada hallazgo con su línea y el reemplazo propuesto, en un diff separado del bloque. Cambiá solo lo que el usuario apruebe. No edites bloques administrados por otros arneses: informá el hallazgo. Si rechaza un cambio, dejalo anotado en el resumen final como pendiente. Las reglas duras ya confirmadas se conservan; preguntá solo por las que el cambio contradice o agrega.
+
 Para archivos preexistentes insertá o reemplazá únicamente un bloque delimitado por `<!-- active-stack:agent-instruction -->` y `<!-- /active-stack:agent-instruction -->` en líneas propias. Conservá el contenido alrededor y dejá intactos los bloques administrados por otros arneses. Marcadores incompletos o repetidos son un conflicto y requieren revisión. En `generate`, incluí los mismos marcadores para que actualizaciones posteriores sean idempotentes.
 
 ### Cambios que requieren aprobación
